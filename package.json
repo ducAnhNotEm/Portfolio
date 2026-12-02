@@ -4,7 +4,8 @@
   "private": true,
   "description": "Portfolio cá nhân Lê Đức Anh",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('index.html','dist/index.html');\""
   },
   "engines": {
     "node": ">=18.0.0"
