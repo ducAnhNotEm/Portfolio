@@ -4,6 +4,7 @@ const path = require('path');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = __dirname;
+const INDEX_PATH = path.join(__dirname, 'index.html');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -18,6 +19,21 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml'
 };
 
+function serveIndex(res) {
+  fs.readFile(INDEX_PATH, (err, data) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return res.end('Not Found');
+    }
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Length': data.length,
+      'Cache-Control': 'public, max-age=0, must-revalidate'
+    });
+    res.end(data);
+  });
+}
+
 function serveStatic(req, res, urlPath) {
   let decoded;
   try {
@@ -27,7 +43,11 @@ function serveStatic(req, res, urlPath) {
     return res.end('Bad Request');
   }
 
-  const relPath = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
+  if (decoded === '/' || decoded === '/index.html') {
+    return serveIndex(res);
+  }
+
+  const relPath = decoded.replace(/^\/+/, '');
   const filePath = path.resolve(ROOT_DIR, relPath);
 
   if (!filePath.startsWith(ROOT_DIR + path.sep) && filePath !== ROOT_DIR) {
@@ -69,6 +89,10 @@ const server = http.createServer((req, res) => {
   res.end('Method Not Allowed');
 });
 
-server.listen(PORT, () => {
-  console.log(`Portfolio server running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`Portfolio server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = server;
