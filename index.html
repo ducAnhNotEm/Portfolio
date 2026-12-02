@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio của Lê Đức Anh – sinh viên năm 4 CNTT, tìm vị trí thực tập phát triển phần mềm và AI.">
+<title>Lê Đức Anh – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F8FA;
+  --bg-elev:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface-2:#EFF3F6;
+  --ink:#0F172A;
+  --muted:#475569;
+  --subtle:#64748B;
+  --line:#E2E8F0;
+  --acc:#0D9488;
+  --acc-2:#0284C7;
+  --acc-ink:#FFFFFF;
+  --acc-soft:rgba(13,148,136,.10);
+  --chip:#F1F5F9;
+  --chip-line:#E2E8F0;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.05);
+  --shadow-md:0 8px 24px -6px rgba(15,23,42,.08),0 2px 6px -2px rgba(15,23,42,.04);
+  --nav-bg:rgba(246,248,250,.82);
+  --ok:#059669;--ok-soft:rgba(5,150,105,.12);
+  --warn:#D97706;--warn-soft:rgba(217,119,6,.12);
+  --info:#2563EB;--info-soft:rgba(37,99,235,.12);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1117;
+    --bg-elev:#111A22;
+    --surface:#131D26;
+    --surface-2:#192632;
+    --ink:#F1F5F9;
+    --muted:#94A3B8;
+    --subtle:#64748B;
+    --line:#1E2D3B;
+    --acc:#2DD4BF;
+    --acc-2:#38BDF8;
+    --acc-ink:#071318;
+    --acc-soft:rgba(45,212,191,.12);
+    --chip:#192632;
+    --chip-line:#243546;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.25);
+    --shadow-md:0 12px 28px -8px rgba(0,0,0,.45);
+    --nav-bg:rgba(11,17,23,.82);
+    --ok:#34D399;--ok-soft:rgba(52,211,153,.14);
+    --warn:#FBBF24;--warn-soft:rgba(251,191,36,.14);
+    --info:#60A5FA;--info-soft:rgba(96,165,250,.14);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1117;
+  --bg-elev:#111A22;
+  --surface:#131D26;
+  --surface-2:#192632;
+  --ink:#F1F5F9;
+  --muted:#94A3B8;
+  --subtle:#64748B;
+  --line:#1E2D3B;
+  --acc:#2DD4BF;
+  --acc-2:#38BDF8;
+  --acc-ink:#071318;
+  --acc-soft:rgba(45,212,191,.12);
+  --chip:#192632;
+  --chip-line:#243546;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.25);
+  --shadow-md:0 12px 28px -8px rgba(0,0,0,.45);
+  --nav-bg:rgba(11,17,23,.82);
+  --ok:#34D399;--ok-soft:rgba(52,211,153,.14);
+  --warn:#FBBF24;--warn-soft:rgba(251,191,36,.14);
+  --info:#60A5FA;--info-soft:rgba(96,165,250,.14);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.65;
+  font-size:15.5px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* Subtle ambient background */
+.bg-glow{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(640px 360px at 14% -6%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),
+    radial-gradient(520px 320px at 88% 4%,color-mix(in srgb,var(--acc-2) 11%,transparent),transparent 70%);
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* Sticky Glass Navbar */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--nav-bg);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1040px;margin:0 auto;padding:12px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;color:var(--ink);font-weight:700;font-size:.96rem;letter-spacing:-.01em;
+}
+.brand-mark{
+  width:32px;height:32px;border-radius:9px;
+  background:linear-gradient(135deg,var(--acc),var(--acc-2));
+  color:#fff;font-weight:800;font-size:.84rem;
+  display:grid;place-items:center;
+  box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 30%,transparent);
+}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{
+  color:var(--muted);text-decoration:none;font-weight:500;font-size:.9rem;
+  padding:6px 11px;border-radius:8px;transition:color .15s,background-color .15s;
+}
+nav a:hover{color:var(--ink);background:var(--surface-2)}
+.theme-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:9px;
+  background:var(--surface);border:1px solid var(--line);color:var(--muted);
+  cursor:pointer;transition:border-color .15s,color .15s,background-color .15s;
+}
+.theme-btn:hover{border-color:var(--acc);color:var(--acc)}
+.theme-btn svg{width:17px;height:17px}
+.nav-right{display:flex;align-items:center;gap:10px}
+
+/* Hero */
+.hero{padding:64px 0 52px}
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 13px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);
+  font-size:.82rem;font-weight:600;color:var(--muted);
+  box-shadow:var(--shadow-sm);margin-bottom:20px;
+}
+.status-dot{
+  width:8px;height:8px;border-radius:999px;background:var(--ok);
+  box-shadow:0 0 0 3px var(--ok-soft);
+}
+.hero h1{
+  font-size:clamp(2.5rem,7vw,4.3rem);
+  line-height:1.06;font-weight:800;letter-spacing:-.035em;
+  margin:0 0 14px;
+}
+.hero h1 span{
+  background:linear-gradient(120deg,var(--ink) 40%,var(--acc));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .role{
+  font-size:clamp(1.08rem,2.4vw,1.32rem);
+  color:var(--acc);font-weight:600;margin:0 0 14px;
+}
+.hero p.lead{
+  max-width:60ch;color:var(--muted);margin:0 0 28px;font-size:1.03rem;
+}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 20px;border-radius:10px;
+  font-weight:600;text-decoration:none;font-family:inherit;font-size:.94rem;
+  cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,background-color .15s;
+}
+.btn.main{
+  background:var(--acc);color:var(--acc-ink);border:1px solid transparent;
+  box-shadow:0 6px 18px -4px color-mix(in srgb,var(--acc) 45%,transparent);
+}
+.btn.main:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn.alt{
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.btn.alt:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.btn svg{width:17px;height:17px;flex:none}
+
+.hero-metrics{
+  margin-top:38px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;
+}
+.metric{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;box-shadow:var(--shadow-sm);
+}
+.metric strong{display:block;font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+.metric span{font-size:.84rem;color:var(--muted)}
+
+/* Sections */
+section{padding:54px 0;border-top:1px solid var(--line)}
+.sec-kicker{
+  display:inline-block;font-size:.76rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--acc);margin-bottom:6px;
+}
+h2{font-size:clamp(1.45rem,3vw,1.8rem);margin:0 0 22px;letter-spacing:-.02em;font-weight:800}
+
+/* About Bento */
+.about{display:grid;gap:20px}
+@media(min-width:760px){.about{grid-template-columns:1.25fr 1fr;align-items:start}}
+.about-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:24px;box-shadow:var(--shadow-sm);
+}
+.about-card p{margin:0 0 14px;color:var(--muted)}
+.about-card p:last-child{margin-bottom:0}
+.about-card strong{color:var(--ink)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.facts li{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;box-shadow:var(--shadow-sm);
+  display:flex;align-items:flex-start;gap:12px;
+}
+.fact-ico{
+  width:36px;height:36px;border-radius:9px;flex:none;
+  background:var(--acc-soft);color:var(--acc);
+  display:grid;place-items:center;
+}
+.fact-ico svg{width:18px;height:18px}
+.facts b{display:block;font-size:.78rem;color:var(--subtle);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.facts span{font-size:.94rem;font-weight:500;color:var(--ink)}
+
+/* Skills Grid */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.skill-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px;box-shadow:var(--shadow-sm);
+  transition:border-color .15s,transform .15s;
+}
+.skill-card:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:translateY(-2px)}
+.skill-card h3{
+  margin:0 0 12px;font-size:.86rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--muted);
+}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  background:var(--chip);border:1px solid var(--chip-line);
+  border-radius:8px;padding:4px 10px;font-size:.83rem;font-weight:500;color:var(--ink);
+}
+.skills-note{margin:16px 0 0;color:var(--subtle);font-size:.88rem}
+
+/* Projects */
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px}
+.sec-head h2{margin:0}
+.sec-sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.view-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:9px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:600;
+  cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color .15s,color .15s;
+}
+.view-toggle:hover{border-color:var(--acc);color:var(--acc)}
+
+.proj-browser{display:grid;gap:22px;align-items:start}
+@media(min-width:800px){.proj-browser{grid-template-columns:280px 1fr;gap:26px}}
+.proj-menu{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+@media(min-width:800px){.proj-menu{flex-direction:column;overflow-x:visible;padding-bottom:0;position:sticky;top:78px}}
+.proj-tab{
+  flex:0 0 auto;min-width:215px;scroll-snap-align:start;text-align:left;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:12px;padding:13px 15px;cursor:pointer;font-family:inherit;
+  display:grid;grid-template-columns:auto 1fr auto;gap:3px 11px;align-items:center;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .15s,background-color .15s,transform .15s,box-shadow .15s;
+}
+@media(min-width:800px){.proj-tab{min-width:0;width:100%}}
+.proj-tab:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));transform:translateY(-1px)}
+.proj-tab[aria-selected="true"]{
+  border-color:var(--acc);
+  box-shadow:inset 3px 0 0 var(--acc),var(--shadow-md);
+  background:color-mix(in srgb,var(--acc) 6%,var(--surface));
+}
+.proj-tab .num{font-size:.76rem;font-weight:700;color:var(--subtle);font-variant-numeric:tabular-nums;grid-row:span 2}
+.proj-tab[aria-selected="true"] .num{color:var(--acc)}
+.proj-tab .name{font-weight:700;font-size:.94rem;line-height:1.28}
+.proj-tab .meta{font-size:.79rem;color:var(--muted);line-height:1.28}
+.proj-tab .arrow{grid-column:3;grid-row:1 / span 2;color:var(--muted);opacity:0;transition:opacity .15s,transform .15s;font-size:1rem}
+.proj-tab[aria-selected="true"] .arrow,.proj-tab:hover .arrow{opacity:1;color:var(--acc);transform:translateX(2px)}
+
+.proj-panels{display:grid;gap:20px;min-width:0}
+.proj-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:24px;box-shadow:var(--shadow-md);animation:projFade .2s ease;
+}
+@media(min-width:800px){.proj-panel{padding:30px 32px}}
+.proj-panel[hidden]{display:none}
+@keyframes projFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+.proj-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.proj-count{font-size:.78rem;font-weight:700;color:var(--subtle);letter-spacing:.05em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:600;border-radius:999px;padding:3px 11px;
+}
+.tag::before{content:"";width:6px;height:6px;border-radius:999px;background:currentColor}
+.tag.is-wip{color:var(--warn);background:var(--warn-soft)}
+.tag.is-desktop{color:var(--info);background:var(--info-soft)}
+.tag.is-live{color:var(--ok);background:var(--ok-soft)}
+
+.proj-panel h3{margin:0 0 10px;font-size:clamp(1.32rem,2.4vw,1.6rem);line-height:1.25;letter-spacing:-.02em;font-weight:800}
+.proj-summary{margin:0 0 22px;font-size:1rem;color:var(--muted);max-width:66ch}
+.proj-block{margin:0 0 22px}
+.proj-label{
+  font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--subtle);margin:0 0 10px;
+}
+.proj-panel ul{margin:0;padding-left:18px;color:var(--muted);font-size:.94rem}
+.proj-panel li{margin-bottom:8px}
+.proj-panel li::marker{color:var(--acc)}
+.proj-panel li strong{color:var(--ink);font-weight:600}
+
+/* Video embeds */
+.proj-video-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:start}
+.proj-video-card{
+  flex:1 1 250px;max-width:290px;
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;
+}
+.proj-video-card.is-landscape{flex:1 1 100%;max-width:100%}
+.proj-video-card .proj-label{margin-bottom:8px}
+.proj-video{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;
+  overflow:hidden;border:1px solid var(--line);background:#000;
+}
+.proj-video.is-portrait{aspect-ratio:9/16}
+.proj-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.proj-video-note{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
+.proj-video-note a{color:var(--acc);text-decoration:none;font-weight:600}
+.proj-video-note a:hover{text-decoration:underline}
+
+.proj-actions{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:14px;padding-top:20px;margin-top:22px;border-top:1px solid var(--line);
+}
+.proj-gh{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:9px;
+  background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:.9rem;text-decoration:none;
+  transition:filter .15s,transform .15s;
+}
+.proj-gh:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.proj-nav{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.proj-step{
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;
+  padding:8px 13px;font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:border-color .15s,color .15s;
+}
+.proj-step:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
+.proj-step:disabled{opacity:.4;cursor:not-allowed}
+
+.proj-browser.is-all{grid-template-columns:1fr}
+.proj-browser.is-all .proj-menu,.proj-browser.is-all .proj-nav{display:none}
+.proj-browser.is-all .proj-panel[hidden]{display:block}
+
+/* Contact CTA Card */
+.contact-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:28px;box-shadow:var(--shadow-md);
+  display:grid;gap:20px;align-items:center;
+}
+@media(min-width:720px){.contact-card{grid-template-columns:1.3fr auto;padding:34px 36px}}
+.contact-card h2{margin:0 0 8px}
+.contact-card p{max-width:54ch;color:var(--muted);margin:0}
+.copy-toast{font-size:.82rem;color:var(--ok);font-weight:600;margin-left:4px;opacity:0;transition:opacity .2s}
+.copy-toast.is-shown{opacity:1}
+
+footer{
+  padding:28px 0 40px;color:var(--subtle);font-size:.86rem;
+  border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+}
+
+@media(max-width:600px){
+  .topbar-inner{padding:10px 16px}
+  nav a{padding:5px 8px;font-size:.84rem}
+  .hero{padding:42px 0 36px}
+  .proj-panel{padding:20px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .proj-panel{animation:none}
+  .proj-tab,.proj-tab .arrow,.btn,.skill-card{transition:none}
+}
+@media print{
+  .topbar,.view-toggle,.proj-menu,.proj-nav,.proj-block-video,.bg-glow{display:none!important}
+  .proj-browser{grid-template-columns:1fr!important}
+  .proj-panel[hidden]{display:block!important}
+  .proj-panel{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">ĐA</span>
+      <span>Lê Đức Anh</span>
+    </a>
+    <div class="nav-right">
+      <nav aria-label="Điều hướng">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#ky-nang">Kỹ năng</a>
+        <a href="#du-an">Dự án</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Chuyển giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero" style="border-top:0">
+    <div class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      Sẵn sàng cho vị trí Thực tập sinh · AI &amp; Full-stack
+    </div>
+    <h1><span>Lê Đức Anh</span></h1>
+    <p class="role">Sinh viên năm 4 CNTT · Phát triển sản phẩm tích hợp AI</p>
+    <p class="lead">Mình xây dựng sản phẩm hoàn chỉnh từ giao diện đến backend: ứng dụng web, di động, desktop và các hệ thống tích hợp AI (RAG, LLM, Speech-to-Text).</p>
+    <div class="btns">
+      <a class="btn main" href="#du-an">
+        Xem các dự án
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+      </a>
+      <a class="btn alt" href="https://github.com/ducAnhNotEm" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg>
+        GitHub
+      </a>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="metric">
+        <strong>5 Dự án End-to-End</strong>
+        <span>Web, Mobile, Desktop &amp; AI</span>
+      </div>
+      <div class="metric">
+        <strong>Trưởng nhóm dự án</strong>
+        <span>Điều phối tiến độ &amp; kiến trúc</span>
+      </div>
+      <div class="metric">
+        <strong>ĐH Sư phạm Hà Nội</strong>
+        <span>Sinh viên năm 4 · Khoa CNTT</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="gioi-thieu">
+    <span class="sec-kicker">Thông tin cá nhân</span>
+    <h2>Giới thiệu</h2>
+    <div class="about">
+      <div class="about-card">
+        <p>Mình là <strong>sinh viên năm 4 Khoa Công nghệ thông tin, Đại học Sư phạm Hà Nội</strong>. Mình muốn thực tập để tìm hiểu công nghệ thực tế của công ty và tích lũy kinh nghiệm phát triển AI.</p>
+        <p>Chưa có kinh nghiệm đi làm chính thức, nhưng mình đã trực tiếp xây dựng nhiều dự án hoàn chỉnh từ đầu đến cuối — từ thu thập dữ liệu, thiết kế backend/database đến giao diện người dùng và tích hợp mô hình AI.</p>
+        <p>Mình từng đảm nhiệm vai trò <strong>trưởng nhóm</strong> ở một số dự án chuyên ngành và dự án ngoài, quen với việc phân chia công việc, theo dõi tiến độ và phối hợp với các thành viên.</p>
+      </div>
+      <ul class="facts">
+        <li>
+          <span class="fact-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          </span>
+          <div>
+            <b>Học tại</b>
+            <span>Khoa CNTT, Đại học Sư phạm Hà Nội (năm 4)</span>
+          </div>
+        </li>
+        <li>
+          <span class="fact-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+          </span>
+          <div>
+            <b>Mục tiêu thực tập</b>
+            <span>Học công nghệ của công ty, tích lũy kinh nghiệm phát triển AI</span>
+          </div>
+        </li>
+        <li>
+          <span class="fact-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </span>
+          <div>
+            <b>Vai trò từng làm</b>
+            <span>Trưởng nhóm dự án</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ky-nang">
+    <span class="sec-kicker">Tech Stack</span>
+    <h2>Kỹ năng</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Ngôn ngữ lập trình</h3>
+        <div class="chips"><span class="chip">Python</span><span class="chip">TypeScript / JavaScript</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Web, Mobile &amp; Desktop</h3>
+        <div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Django</span><span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">React Native</span><span class="chip">Electron</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Cơ sở dữ liệu &amp; Vector DB</h3>
+        <div class="chips"><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">ChromaDB</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>AI &amp; Công cụ</h3>
+        <div class="chips"><span class="chip">RAG</span><span class="chip">Whisper</span><span class="chip">Gemini / OpenAI / Ollama</span><span class="chip">Git / GitHub</span></div>
+      </div>
+    </div>
+    <p class="skills-note">Các dự án được thực hiện với sự hỗ trợ của công cụ AI.</p>
+  </section>
+
+  <section id="du-an">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Sản phẩm tiêu biểu</span>
+        <h2>Dự án</h2>
+        <p class="sec-sub">Chọn một dự án trong menu để xem chi tiết chức năng, kiến trúc, công nghệ và video demo.</p>
+      </div>
+      <button type="button" class="view-toggle" id="proj-view-toggle" aria-pressed="false">Xem tất cả (5)</button>
+    </div>
+
+    <div class="proj-browser" id="proj-browser">
+      <div class="proj-menu" role="tablist" aria-label="Menu chọn dự án">
+        <button type="button" class="proj-tab" role="tab" id="tab-resq" aria-selected="true" aria-controls="panel-resq" data-project="resq">
+          <span class="num">01</span>
+          <span class="name">ResQ</span>
+          <span class="meta">Đang phát triển</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="proj-tab" role="tab" id="tab-vntravel" aria-selected="false" aria-controls="panel-vntravel" data-project="vntravel" tabindex="-1">
+          <span class="num">02</span>
+          <span class="name">VNTravel AI</span>
+          <span class="meta">Đang phát triển</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="proj-tab" role="tab" id="tab-quizforge" aria-selected="false" aria-controls="panel-quizforge" data-project="quizforge" tabindex="-1">
+          <span class="num">03</span>
+          <span class="name">QuizForge AI</span>
+          <span class="meta">Đang phát triển</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="proj-tab" role="tab" id="tab-videoreview" aria-selected="false" aria-controls="panel-videoreview" data-project="videoreview" tabindex="-1">
+          <span class="num">04</span>
+          <span class="name">Video Review AI</span>
+          <span class="meta">Ứng dụng desktop</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="proj-tab" role="tab" id="tab-banhang" aria-selected="false" aria-controls="panel-banhang" data-project="banhang" tabindex="-1">
+          <span class="num">05</span>
+          <span class="name">Website bán hàng trực tuyến</span>
+          <span class="meta">Đã triển khai public</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="proj-panels">
+
+        <article class="proj-panel" role="tabpanel" id="panel-resq" aria-labelledby="tab-resq">
+          <div class="proj-top">
+            <span class="proj-count">Dự án 01 / 05</span>
+            <span class="tag is-wip">Đang phát triển</span>
+          </div>
+          <h3>ResQ</h3>
+          <p class="proj-summary">Nền tảng kết nối người gặp sự cố giao thông với gara cứu hộ và tổng đài trên cùng một hệ thống, tích hợp bản đồ theo dõi trực tiếp và trợ lý AI tư vấn kỹ thuật giúp rút ngắn thời gian tìm kiếm và điều phối cứu hộ.</p>
+          <div class="proj-block">
+            <div class="proj-label">Tính năng &amp; Triển khai</div>
+            <ul>
+              <li><strong>Ứng dụng di động (Khách hàng &amp; Gara):</strong> Gửi tín hiệu SOS kèm vị trí GPS; đặt dịch vụ vá lốp, kích bình, kéo xe; tự động gợi ý gara phù hợp theo khoảng cách và thời gian di chuyển; tích hợp tra cứu giá xăng dầu, thời tiết và tin tức giao thông.</li>
+              <li><strong>Trợ lý AI Q-Bin (Hỏi đáp sửa xe):</strong> Chatbot hỗ trợ người dùng tra cứu cách xử lý sự cố theo đúng dòng xe đang sử dụng. Hệ thống tự đọc tài liệu kỹ thuật (PDF), chia nhỏ nội dung theo từng đoạn để tìm kiếm thông minh theo từ khóa và ngữ nghĩa, rồi tổng hợp câu trả lời dễ hiểu bằng AI (kèm chế độ dự phòng khi mất kết nối AI).</li>
+              <li><strong>Theo dõi thời gian thực:</strong> Cập nhật vị trí xe cứu hộ di chuyển trực tiếp qua GPS và kết nối thời gian thực; hỗ trợ tìm đường và dẫn đường bằng Goong Maps.</li>
+              <li><strong>Web Điều phối &amp; Kiểm thử:</strong> Giao diện tổng đài tiếp nhận SOS có còi cảnh báo, ghim vị trí nạn nhân trên bản đồ, điều phối và quản lý gara; hiển thị mô hình xe cứu hộ 3D; có bộ kiểm thử tự động cho cả Backend và Mobile.</li>
+            </ul>
+          </div>
+          <div class="proj-block">
+            <div class="proj-label">Công nghệ sử dụng</div>
+            <div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">SQLite</span><span class="chip">WebSocket</span><span class="chip">Goong Maps</span><span class="chip">Three.js</span><span class="chip">Gemini AI</span></div>
+          </div>
+          <div class="proj-block proj-block-video">
+            <div class="proj-video-grid">
+              <div class="proj-video-card">
+                <div class="proj-label">Demo các chức năng cơ bản</div>
+                <div class="proj-video is-portrait">
+                  <iframe src="https://www.youtube.com/embed/JWQszN184WQ?si=-BWFZzUXkJ7PEPLb" title="ResQ – Demo các chức năng cơ bản" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p class="proj-video-note"><a href="https://youtu.be/JWQszN184WQ" target="_blank" rel="noopener">Mở trên YouTube ↗</a></p>
+              </div>
+              <div class="proj-video-card is-landscape">
+                <div class="proj-label">Demo trang chủ và chức năng SOS</div>
+                <div class="proj-video">
+                  <iframe src="https://www.youtube.com/embed/bptnREDARqo?si=UZGF1AAknI_qh4oW" title="ResQ – Demo trang chủ và chức năng SOS" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p class="proj-video-note"><a href="https://youtu.be/bptnREDARqo" target="_blank" rel="noopener">Mở trên YouTube ↗</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a class="proj-gh" href="https://github.com/ducAnhNotEm/Test_resq" target="_blank" rel="noopener">Xem mã nguồn trên GitHub ↗</a>
+            <div class="proj-nav">
+              <button type="button" class="proj-step" data-step="-1" disabled>← Trước</button>
+              <button type="button" class="proj-step" data-step="1">Tiếp: VNTravel AI →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-panel" role="tabpanel" id="panel-vntravel" aria-labelledby="tab-vntravel" hidden>
+          <div class="proj-top">
+            <span class="proj-count">Dự án 02 / 05</span>
+            <span class="tag is-wip">Đang phát triển</span>
+          </div>
+          <h3>VNTravel AI — Ứng dụng lập kế hoạch du lịch nhóm</h3>
+          <p class="proj-summary">Giúp nhóm bạn tìm địa điểm, tự động xếp lịch trình theo nhu cầu, cùng bình chọn và chia đều chi phí chuyến đi trên một nền tảng web duy nhất.</p>
+          <div class="proj-block">
+            <div class="proj-label">Đóng góp chính &amp; Tính năng</div>
+            <ul>
+              <li><strong>Đóng góp chính:</strong> Xây dựng giao diện web và hệ thống xử lý trọn vẹn từ khâu tự động thu thập dữ liệu địa điểm thực tế, tích hợp AI hiểu mong muốn người dùng để lên lịch trình kèm giải thích, đến hiển thị cung đường trên bản đồ và chia tiền minh bạch cho cả nhóm.</li>
+              <li><strong>Dữ liệu địa điểm:</strong> Thu thập và chuẩn hóa thông tin thực tế (giá, đánh giá, tọa độ, hình ảnh) bằng Apify và Playwright.</li>
+              <li><strong>Lập lịch trình bằng AI:</strong> Tự động xếp lịch theo điểm đến, thời gian và nhu cầu; AI hiểu yêu cầu bằng ngôn ngữ tự nhiên, gợi ý và giải thích lịch trình.</li>
+              <li><strong>Bản đồ &amp; Chia tiền nhóm:</strong> Hiển thị cung đường và các điểm dừng bằng Leaflet và Goong Maps API; ước tính chi phí, bình chọn và chia tiền minh bạch cho cả nhóm.</li>
+            </ul>
+          </div>
+          <div class="proj-block">
+            <div class="proj-label">Công nghệ sử dụng</div>
+            <div class="chips">
+              <span class="chip">HTML</span><span class="chip">Tailwind CSS</span><span class="chip">JavaScript</span><span class="chip">Leaflet</span>
+              <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLite</span>
+              <span class="chip">Apify</span><span class="chip">Playwright</span><span class="chip">Goong Maps API</span><span class="chip">AI</span>
+            </div>
+          </div>
+          <div class="proj-block proj-block-video">
+            <div class="proj-video-card is-landscape">
+              <div class="proj-label">Demo ứng dụng web VNTravel AI</div>
+              <div class="proj-video">
+                <iframe src="https://www.youtube.com/embed/YZCdD3sR1sE?si=x18t7x2Eg1E6LPBp" title="VNTravel AI – Demo ứng dụng web" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <p class="proj-video-note"><a href="https://youtu.be/YZCdD3sR1sE" target="_blank" rel="noopener">Mở trên YouTube ↗</a></p>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a class="proj-gh" href="https://github.com/ducAnhNotEm/vn-travel-planner" target="_blank" rel="noopener">Xem mã nguồn trên GitHub ↗</a>
+            <div class="proj-nav">
+              <button type="button" class="proj-step" data-step="-1">← Trước: ResQ</button>
+              <button type="button" class="proj-step" data-step="1">Tiếp: QuizForge AI →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-panel" role="tabpanel" id="panel-quizforge" aria-labelledby="tab-quizforge" hidden>
+          <div class="proj-top">
+            <span class="proj-count">Dự án 03 / 05</span>
+            <span class="tag is-wip">Đang phát triển</span>
+          </div>
+          <h3>QuizForge AI</h3>
+          <p class="proj-summary">Trợ lý AI giúp sinh viên biến tài liệu bài giảng thành bộ câu hỏi trắc nghiệm có nguồn tham chiếu.</p>
+          <div class="proj-block">
+            <div class="proj-label">Tính năng &amp; Triển khai</div>
+            <ul>
+              <li><strong>Xử lý tài liệu đầu vào:</strong> Hỗ trợ PDF, DOCX, TXT — trích xuất văn bản, chia đoạn, tạo embedding và lưu vào vector DB.</li>
+              <li><strong>Sinh câu hỏi với RAG:</strong> Tạo câu hỏi 4 lựa chọn kèm đáp án, giải thích và trích nguồn; kiểm tra JSON Schema, đáp án hợp lệ và lọc câu trùng lặp.</li>
+              <li><strong>Kiểm duyệt đầu ra:</strong> Người dùng duyệt hoặc loại bỏ câu hỏi do AI đề xuất trước khi đưa vào sử dụng.</li>
+            </ul>
+          </div>
+          <div class="proj-block">
+            <div class="proj-label">Công nghệ sử dụng</div>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">ChromaDB</span><span class="chip">Ollama</span><span class="chip">Gemini / OpenAI</span></div>
+          </div>
+          <div class="proj-block proj-block-video">
+            <div class="proj-video-card is-landscape">
+              <div class="proj-label">Demo tạo câu hỏi trắc nghiệm từ tài liệu</div>
+              <div class="proj-video">
+                <iframe src="https://www.youtube.com/embed/n67Ub3ZHOk8?si=3QBx2r1unoy2OnQq" title="QuizForge AI – Demo tạo câu hỏi trắc nghiệm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <p class="proj-video-note"><a href="https://youtu.be/n67Ub3ZHOk8" target="_blank" rel="noopener">Mở trên YouTube ↗</a></p>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a class="proj-gh" href="https://github.com/ducAnhNotEm/QuizForge-AI" target="_blank" rel="noopener">Xem mã nguồn trên GitHub ↗</a>
+            <div class="proj-nav">
+              <button type="button" class="proj-step" data-step="-1">← Trước: VNTravel AI</button>
+              <button type="button" class="proj-step" data-step="1">Tiếp: Video Review AI →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-panel" role="tabpanel" id="panel-videoreview" aria-labelledby="tab-videoreview" hidden>
+          <div class="proj-top">
+            <span class="proj-count">Dự án 04 / 05</span>
+            <span class="tag is-desktop">Ứng dụng desktop</span>
+          </div>
+          <h3>Video Review AI</h3>
+          <p class="proj-summary">Ứng dụng chỉnh sửa video có tích hợp AI, chạy trực tiếp trên máy tính.</p>
+          <div class="proj-block">
+            <div class="proj-label">Tính năng &amp; Triển khai</div>
+            <ul>
+              <li><strong>Trình chỉnh sửa timeline:</strong> Phát video, quản lý clip và phụ đề, hỗ trợ hoàn tác (undo) và tự động lưu dự án.</li>
+              <li><strong>Tích hợp AI hỗ trợ nội dung:</strong> Whisper tự động chuyển giọng nói thành phụ đề; Gemini, OpenAI, Ollama hỗ trợ viết kịch bản video.</li>
+              <li><strong>Xử lý &amp; Lưu trữ cục bộ:</strong> FFmpeg xử lý, ghép và xuất video; SQLite lưu dự án, tài nguyên và dữ liệu timeline.</li>
+            </ul>
+          </div>
+          <div class="proj-block">
+            <div class="proj-label">Công nghệ sử dụng</div>
+            <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Electron</span><span class="chip">Node.js</span><span class="chip">FFmpeg</span><span class="chip">Whisper</span><span class="chip">SQLite</span></div>
+          </div>
+          <div class="proj-actions">
+            <a class="proj-gh" href="https://github.com/ducAnhNotEm/video-review-ai" target="_blank" rel="noopener">Xem mã nguồn trên GitHub ↗</a>
+            <div class="proj-nav">
+              <button type="button" class="proj-step" data-step="-1">← Trước: QuizForge AI</button>
+              <button type="button" class="proj-step" data-step="1">Tiếp: Website bán hàng →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-panel" role="tabpanel" id="panel-banhang" aria-labelledby="tab-banhang" hidden>
+          <div class="proj-top">
+            <span class="proj-count">Dự án 05 / 05</span>
+            <span class="tag is-live">Đã triển khai public</span>
+          </div>
+          <h3>Website bán hàng trực tuyến</h3>
+          <p class="proj-summary">Website bán hàng viết bằng Python và Django, dữ liệu lưu trong MySQL, đã đưa lên chạy public.</p>
+          <div class="proj-block">
+            <div class="proj-label">Thông tin triển khai</div>
+            <ul>
+              <li><strong>Backend &amp; Web Framework:</strong> Phát triển toàn bộ hệ thống bán hàng trực tuyến trên nền Python và Django.</li>
+              <li><strong>Cơ sở dữ liệu &amp; Vận hành:</strong> Lưu trữ dữ liệu bằng MySQL và đã hoàn tất triển khai chạy public.</li>
+            </ul>
+          </div>
+          <div class="proj-block">
+            <div class="proj-label">Công nghệ sử dụng</div>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">MySQL</span></div>
+          </div>
+          <div class="proj-actions">
+            <a class="proj-gh" href="https://github.com/ducAnhNotEm/Quan_ly_ban_hang" target="_blank" rel="noopener">Xem mã nguồn trên GitHub ↗</a>
+            <div class="proj-nav">
+              <button type="button" class="proj-step" data-step="-1">← Trước: Video Review AI</button>
+              <button type="button" class="proj-step" data-step="1" disabled>Tiếp →</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="lien-he">
+    <div class="contact-card">
+      <div>
+        <span class="sec-kicker">Kết nối</span>
+        <h2>Liên hệ</h2>
+        <p>Mình đang tìm vị trí thực tập để học công nghệ của công ty và tích lũy kinh nghiệm phát triển AI. Nếu bạn có cơ hội phù hợp, hãy nhắn cho mình qua email hoặc xem thêm code trên GitHub.</p>
+      </div>
+      <div class="btns">
+        <a class="btn main" href="mailto:leducanh2342005@gmail.com">leducanh2342005@gmail.com</a>
+        <button type="button" class="btn alt" id="copy-email-btn" data-email="leducanh2342005@gmail.com">Sao chép email</button>
+        <a class="btn alt" href="https://github.com/ducAnhNotEm" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="copy-toast" id="copy-toast" role="status" aria-live="polite">Đã sao chép!</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Lê Đức Anh</span>
+    <span>Khoa CNTT · Đại học Sư phạm Hà Nội</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  // Theme switcher
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('portfolio-theme', next); } catch (_) {}
+    });
+  }
+
+  // Copy email button
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyToast = document.getElementById('copy-toast');
+  if (copyBtn && copyToast) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || '';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyToast.classList.add('is-shown');
+        setTimeout(() => copyToast.classList.remove('is-shown'), 2000);
+      } catch (_) {}
+    });
+  }
+
+  // Project browser
+  const browser = document.getElementById('proj-browser');
+  const toggleBtn = document.getElementById('proj-view-toggle');
+  if (!browser) return;
+
+  const tabs = Array.from(browser.querySelectorAll('.proj-tab'));
+  const panels = Array.from(browser.querySelectorAll('.proj-panel'));
+  const total = tabs.length;
+  let activeIndex = 0;
+
+  function activate(index, { focusTab = false, syncUrl = true, scrollTab = true } = {}) {
+    const next = ((index % total) + total) % total;
+    activeIndex = next;
+
+    tabs.forEach((tab, i) => {
+      const selected = i === next;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected && focusTab) tab.focus();
+      if (selected && scrollTab) {
+        tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    });
+
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== next;
+    });
+
+    if (syncUrl && history.replaceState) {
+      try {
+        const id = tabs[next].dataset.project;
+        const url = new URL(window.location.href);
+        url.searchParams.set('project', id);
+        history.replaceState(null, '', url);
+      } catch (_) {}
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(index));
+    tab.addEventListener('keydown', (e) => {
+      let target = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') target = (index + 1) % total;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') target = (index - 1 + total) % total;
+      else if (e.key === 'Home') target = 0;
+      else if (e.key === 'End') target = total - 1;
+
+      if (target !== null) {
+        e.preventDefault();
+        activate(target, { focusTab: true });
+      }
+    });
+  });
+
+  browser.addEventListener('click', (e) => {
+    const stepBtn = e.target.closest('.proj-step');
+    if (!stepBtn || stepBtn.disabled) return;
+    const delta = Number(stepBtn.dataset.step || 0);
+    const next = activeIndex + delta;
+    if (next >= 0 && next < total) {
+      activate(next);
+      browser.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isAll = browser.classList.toggle('is-all');
+      toggleBtn.setAttribute('aria-pressed', String(isAll));
+      toggleBtn.textContent = isAll ? 'Thu gọn theo menu' : `Xem tất cả (${total})`;
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialSlug = params.get('project') || window.location.hash.replace('#du-an-', '');
+  const initialIndex = tabs.findIndex((t) => t.dataset.project === initialSlug);
+  if (initialIndex !== -1) {
+    activate(initialIndex, { syncUrl: false, scrollTab: false });
+    if (window.location.hash.startsWith('#du-an-')) {
+      document.getElementById('du-an')?.scrollIntoView();
+    }
+  }
+})();
+</script>
+</body>
+</html>
