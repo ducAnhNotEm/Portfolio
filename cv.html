@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV – Lê Đức Anh | Thực tập sinh Phần mềm &amp; AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F172A;
+  --muted:#475569;
+  --subtle:#64748B;
+  --line:#E2E8F0;
+  --acc:#0D9488;
+  --acc-dark:#0F766E;
+  --acc-soft:#F0FDFA;
+  --chip:#F1F5F9;
+  --bg:#E2E8F0;
+  --paper:#FFFFFF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13.2px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.toolbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(15,23,42,.92);backdrop-filter:blur(8px);
+  color:#fff;padding:10px 20px;
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  font-size:13px;
+}
+.toolbar span{color:#CBD5E1}
+.btn-print{
+  background:var(--acc);color:#fff;border:0;border-radius:8px;
+  padding:8px 16px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+}
+.btn-print:hover{background:var(--acc-dark)}
+.btn-back{
+  color:#E2E8F0;text-decoration:none;border:1px solid rgba(255,255,255,.25);
+  border-radius:8px;padding:7px 14px;font-weight:600;
+}
+.btn-back:hover{border-color:#fff;color:#fff}
+
+.page{
+  width:210mm;min-height:297mm;
+  margin:20px auto;
+  background:var(--paper);
+  padding:14mm 15mm;
+  box-shadow:0 12px 32px rgba(15,23,42,.15);
+}
+
+/* Header */
+.cv-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+  padding-bottom:14px;border-bottom:2px solid var(--acc);margin-bottom:14px;
+}
+.cv-name{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.cv-role{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--acc)}
+.cv-contact{
+  display:grid;grid-template-columns:auto auto;gap:4px 16px;
+  font-size:11.8px;color:var(--muted);text-align:right;
+}
+.cv-contact a{color:var(--ink);text-decoration:none;font-weight:500}
+.cv-contact a:hover{color:var(--acc);text-decoration:underline}
+.cv-contact div{white-space:nowrap}
+
+/* Two-column body */
+.cv-grid{
+  display:grid;grid-template-columns:1fr 64mm;gap:18px;align-items:start;
+}
+
+.sec{margin-bottom:13px;break-inside:avoid}
+.sec:last-child{margin-bottom:0}
+.sec-title{
+  margin:0 0 8px;font-size:12.5px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--acc-dark);
+  display:flex;align-items:center;gap:8px;
+}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.summary{margin:0;color:var(--muted);font-size:12.6px;line-height:1.55;text-align:justify}
+
+/* Project / Experience items */
+.item{margin-bottom:11px;break-inside:avoid}
+.item:last-child{margin-bottom:0}
+.item-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.item-title{font-size:13.2px;font-weight:700;color:var(--ink);margin:0}
+.item-date{font-size:11.3px;font-weight:600;color:var(--acc-dark);background:var(--acc-soft);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.item-sub{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:11.8px;color:var(--subtle);font-weight:600;margin:2px 0 5px;
+}
+.item-sub a{color:var(--acc-dark);text-decoration:none;font-weight:600}
+.item-sub a:hover{text-decoration:underline}
+
+ul.bullets{margin:0;padding-left:15px;color:var(--muted);font-size:12.2px}
+ul.bullets li{margin-bottom:3.5px}
+ul.bullets li::marker{color:var(--acc)}
+ul.bullets li strong{color:var(--ink);font-weight:600}
+
+.tech-line{margin:5px 0 0;font-size:11.5px;color:var(--subtle)}
+.tech-line strong{color:var(--ink);font-weight:600}
+
+/* Sidebar blocks */
+.side-box{
+  background:#F8FAFC;border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;margin-bottom:11px;break-inside:avoid;
+}
+.side-box:last-child{margin-bottom:0}
+.side-box .sec-title{margin-bottom:7px;font-size:11.8px}
+.edu-school{font-weight:700;font-size:12.5px;color:var(--ink);margin:0}
+.edu-meta{font-size:11.8px;color:var(--muted);margin:2px 0 0}
+
+.skill-group{margin-bottom:8px}
+.skill-group:last-child{margin-bottom:0}
+.skill-group b{display:block;font-size:11.4px;color:var(--ink);margin-bottom:3px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{
+  background:#FFFFFF;border:1px solid var(--line);border-radius:5px;
+  padding:2px 7px;font-size:11px;font-weight:500;color:var(--ink);
+}
+
+.side-list{margin:0;padding-left:15px;font-size:12px;color:var(--muted)}
+.side-list li{margin-bottom:4px}
+.side-list li:last-child{margin-bottom:0}
+
+@page{size:A4;margin:10mm}
+@media print{
+  html,body{background:#fff}
+  .toolbar{display:none!important}
+  .page{
+    width:auto;min-height:auto;margin:0;padding:0;
+    box-shadow:none;
+  }
+}
+@media(max-width:820px){
+  .page{width:auto;margin:10px;padding:18px}
+  .cv-head{flex-direction:column}
+  .cv-contact{text-align:left;grid-template-columns:1fr}
+  .cv-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>Xem trước CV khổ A4 — Bật <b>Background graphics</b> khi xuất PDF</span>
+  <button type="button" class="btn-print" onclick="window.print()">In / Xuất PDF (A4)</button>
+  <a class="btn-back" href="./index.html">← Quay lại Portfolio</a>
+</div>
+
+<main class="page">
+  <header class="cv-head">
+    <div>
+      <h1 class="cv-name">Lê Đức Anh</h1>
+      <p class="cv-role">Thực tập sinh Phát triển Phần mềm &amp; AI (Full-stack / AI Intern)</p>
+    </div>
+    <div class="cv-contact">
+      <div>SĐT: <a href="tel:0916705545">0916 705 545</a></div>
+      <div>Ngày sinh: 23/04/2005</div>
+      <div>Email: <a href="mailto:leducanh2342005@gmail.com">leducanh2342005@gmail.com</a></div>
+      <div>Địa chỉ: Yên Hòa, Cầu Giấy, Hà Nội</div>
+      <div>GitHub: <a href="https://github.com/ducAnhNotEm" target="_blank" rel="noopener">github.com/ducAnhNotEm</a></div>
+      <div>Portfolio: <a href="https://portfolio-iota-ebon-45.vercel.app" target="_blank" rel="noopener">portfolio-iota-ebon-45.vercel.app</a></div>
+    </div>
+  </header>
+
+  <div class="cv-grid">
+    <!-- Left main column -->
+    <div>
+      <section class="sec">
+        <h2 class="sec-title">Mục tiêu nghề nghiệp</h2>
+        <p class="summary">Sinh viên năm 4 ngành Công nghệ thông tin định hướng phát triển sản phẩm phần mềm tích hợp AI. Mong muốn gia nhập môi trường chuyên nghiệp ở vị trí Thực tập sinh để học hỏi quy trình kỹ thuật, vận dụng kinh nghiệm xây dựng hệ thống end-to-end (Web, Mobile, Backend, RAG/LLM) và đóng góp trực tiếp vào sản phẩm thực tế của công ty.</p>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title">Dự án đã và đang phát triển</h2>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">ResQ — Hệ thống cứu hộ giao thông &amp; điều phối thông minh</h3>
+            <span class="item-date">11/2026 – Hiện tại</span>
+          </div>
+          <div class="item-sub">
+            <span>Vai trò: Trưởng nhóm dự án</span>
+            <a href="https://github.com/ducAnhNotEm/Test_resq" target="_blank" rel="noopener">github.com/ducAnhNotEm/Test_resq</a>
+          </div>
+          <ul class="bullets">
+            <li><strong>Ứng dụng di động (Khách hàng &amp; Gara):</strong> Phát triển trên React Native &amp; Expo; hỗ trợ gửi yêu cầu SOS kèm tọa độ GPS, đặt dịch vụ cứu hộ (vá lốp, kích bình, kéo xe) và gợi ý gara theo khoảng cách/ETA.</li>
+            <li><strong>Trợ lý AI Q-Bin (Hỏi đáp sửa xe):</strong> Xây dựng pipeline đọc tài liệu kỹ thuật PDF, chia đoạn và tìm kiếm ngữ nghĩa + từ khóa để trả lời theo đúng dòng xe bằng Gemini AI (kèm chế độ dự phòng).</li>
+            <li><strong>Backend &amp; Web Điều phối:</strong> Thiết kế REST API và WebSocket (Node.js, TypeScript, SQLite) truyền vị trí xe cứu hộ thời gian thực; tích hợp Goong Maps dẫn đường và mô hình xe 3D (Three.js) trên Web Admin.</li>
+          </ul>
+          <p class="tech-line"><strong>Công nghệ:</strong> React Native, Expo, Node.js, TypeScript, SQLite, WebSocket, Goong Maps, Three.js, Gemini AI</p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">QuizForge AI — Hệ thống sinh câu hỏi trắc nghiệm theo RAG</h3>
+            <span class="item-date">10/2026 – Hiện tại</span>
+          </div>
+          <div class="item-sub">
+            <span>Vai trò: Trưởng nhóm dự án</span>
+            <a href="https://github.com/ducAnhNotEm/QuizForge-AI" target="_blank" rel="noopener">github.com/ducAnhNotEm/QuizForge-AI</a>
+          </div>
+          <ul class="bullets">
+            <li><strong>Pipeline RAG:</strong> Xử lý tài liệu PDF, DOCX, TXT — tách đoạn, tạo vector embedding và lưu trữ truy xuất theo môn học trên ChromaDB.</li>
+            <li><strong>Sinh &amp; kiểm duyệt câu hỏi:</strong> Tích hợp nhiều LLM (Ollama, Gemini, OpenAI) với Pydantic kiểm tra JSON Schema, lọc câu trùng lặp, kèm giải thích, trích nguồn và luồng duyệt trước khi lưu.</li>
+          </ul>
+          <p class="tech-line"><strong>Công nghệ:</strong> Next.js, FastAPI, TypeScript, Pydantic, ChromaDB, Ollama, Gemini / OpenAI</p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">VNTravel AI — Nền tảng lập kế hoạch du lịch nhóm</h3>
+            <span class="item-date">09/2026 – Hiện tại</span>
+          </div>
+          <div class="item-sub">
+            <span>Vai trò: Trưởng nhóm dự án</span>
+            <a href="https://github.com/ducAnhNotEm/vn-travel-planner" target="_blank" rel="noopener">github.com/ducAnhNotEm/vn-travel-planner</a>
+          </div>
+          <ul class="bullets">
+            <li><strong>Thu thập &amp; chuẩn hóa dữ liệu:</strong> Tự động thu thập thông tin địa điểm thực tế (giá, đánh giá, tọa độ, ảnh) bằng Apify và Playwright.</li>
+            <li><strong>Lập lịch AI &amp; cộng tác nhóm:</strong> Phân tích yêu cầu ngôn ngữ tự nhiên, sắp xếp lộ trình tối ưu theo khoảng cách/thời gian trên bản đồ Leaflet &amp; Goong Maps, hỗ trợ biểu quyết và chia chi phí nhóm.</li>
+          </ul>
+          <p class="tech-line"><strong>Công nghệ:</strong> HTML, Tailwind CSS, JavaScript, Leaflet, Python, FastAPI, SQLite, Apify, Playwright</p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">Video Review AI — Ứng dụng chỉnh sửa video tích hợp AI</h3>
+            <span class="item-date">06/2026 – 07/2026</span>
+          </div>
+          <div class="item-sub">
+            <span>Vai trò: Phát triển độc lập (Cá nhân)</span>
+            <a href="https://github.com/ducAnhNotEm/video-review-ai" target="_blank" rel="noopener">github.com/ducAnhNotEm/video-review-ai</a>
+          </div>
+          <ul class="bullets">
+            <li><strong>Trình biên tập Desktop:</strong> Xây dựng giao diện timeline (React, TypeScript, Electron) hỗ trợ cắt ghép clip, quản lý phụ đề, hoàn tác (undo) và tự động lưu dự án vào SQLite.</li>
+            <li><strong>Xử lý đa phương tiện &amp; AI:</strong> Tích hợp Whisper tạo phụ đề tự động, FFmpeg ghép/xuất video và Gemini/OpenAI/Ollama gợi ý kịch bản.</li>
+          </ul>
+          <p class="tech-line"><strong>Công nghệ:</strong> React, TypeScript, Electron, Node.js, FFmpeg, Whisper, SQLite</p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">Website quản lý bán hàng trực tuyến</h3>
+            <span class="item-date">03/2026 – 05/2026</span>
+          </div>
+          <div class="item-sub">
+            <span>Vai trò: Trưởng nhóm dự án · Đã triển khai public</span>
+            <a href="https://github.com/ducAnhNotEm/Quan_ly_ban_hang" target="_blank" rel="noopener">github.com/ducAnhNotEm/Quan_ly_ban_hang</a>
+          </div>
+          <ul class="bullets">
+            <li>Xây dựng hệ thống thương mại điện tử bằng Python &amp; Django gồm quản lý tài khoản, danh mục sản phẩm, tải ảnh, giỏ hàng và đặt hàng; thiết kế CSDL MySQL và triển khai vận hành public.</li>
+          </ul>
+          <p class="tech-line"><strong>Công nghệ:</strong> Python, Django, MySQL</p>
+        </article>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title">Kinh nghiệm làm việc</h2>
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">Công ty Vòng Tròn Đỏ (Circle K Hà Nội) — Nhân viên bán hàng</h3>
+            <span class="item-date">06/2024 – 10/2025</span>
+          </div>
+          <ul class="bullets">
+            <li>Phục vụ, tư vấn khách hàng và xử lý thanh toán chính xác tại quầy trong khung giờ cao điểm.</li>
+            <li>Quản lý trưng bày, kiểm kê tồn kho, theo dõi hạn sử dụng và phối hợp linh hoạt theo ca với đồng nghiệp.</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+
+    <!-- Right sidebar -->
+    <aside>
+      <section class="side-box">
+        <h2 class="sec-title">Học vấn</h2>
+        <p class="edu-school">Đại học Sư phạm Hà Nội</p>
+        <p class="edu-meta">Ngành: Công nghệ thông tin</p>
+        <p class="edu-meta">09/2023 – Dự kiến 05/2027 (Năm 4)</p>
+        <p class="edu-meta"><strong>GPA:</strong> 2.9 / 4.0 (Điểm TB: 7.2 / 10)</p>
+      </section>
+
+      <section class="side-box">
+        <h2 class="sec-title">Kỹ năng chuyên môn</h2>
+        <div class="skill-group">
+          <b>Ngôn ngữ lập trình</b>
+          <div class="tags"><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span></div>
+        </div>
+        <div class="skill-group">
+          <b>Web, Mobile &amp; Desktop</b>
+          <div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">React Native</span><span class="tag">FastAPI</span><span class="tag">Django</span><span class="tag">Node.js</span><span class="tag">Electron</span></div>
+        </div>
+        <div class="skill-group">
+          <b>Cơ sở dữ liệu &amp; Vector DB</b>
+          <div class="tags"><span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">ChromaDB</span></div>
+        </div>
+        <div class="skill-group">
+          <b>AI &amp; Xử lý dữ liệu</b>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">Gemini / OpenAI</span><span class="tag">Ollama</span><span class="tag">Whisper</span><span class="tag">FFmpeg</span><span class="tag">Playwright</span></div>
+        </div>
+        <div class="skill-group">
+          <b>Công cụ &amp; Khác</b>
+          <div class="tags"><span class="tag">Git / GitHub</span><span class="tag">WebSocket</span><span class="tag">Tin học VP</span><span class="tag">Tiếng Anh đọc hiểu tài liệu</span></div>
+        </div>
+      </section>
+
+      <section class="side-box">
+        <h2 class="sec-title">Chứng chỉ</h2>
+        <ul class="side-list">
+          <li><strong>Gemini Academy for Student</strong> (2026)</li>
+        </ul>
+      </section>
+
+      <section class="side-box">
+        <h2 class="sec-title">Kỹ năng mềm</h2>
+        <ul class="side-list">
+          <li>Quản lý nhóm &amp; phân chia công việc dự án.</li>
+          <li>Tự học công nghệ mới, đọc tài liệu kỹ thuật.</li>
+          <li>Giao tiếp, làm việc nhóm &amp; chịu áp lực ca kíp.</li>
+        </ul>
+      </section>
+
+      <section class="side-box">
+        <h2 class="sec-title">Sở thích</h2>
+        <ul class="side-list">
+          <li>Tìm hiểu mã nguồn mở</li>
+          <li>Nghe sách nói</li>
+          <li>Đá bóng</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</main>
+
+</body>
+</html>

@@ -5,6 +5,7 @@ const path = require('path');
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = __dirname;
 const INDEX_PATH = path.join(__dirname, 'index.html');
+const CV_PATH = path.join(__dirname, 'cv.html');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -19,8 +20,8 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml'
 };
 
-function serveIndex(res) {
-  fs.readFile(INDEX_PATH, (err, data) => {
+function serveHtmlFile(res, filePath) {
+  fs.readFile(filePath, (err, data) => {
     if (err) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       return res.end('Not Found');
@@ -44,7 +45,11 @@ function serveStatic(req, res, urlPath) {
   }
 
   if (decoded === '/' || decoded === '/index.html') {
-    return serveIndex(res);
+    return serveHtmlFile(res, INDEX_PATH);
+  }
+
+  if (decoded === '/cv' || decoded === '/cv.html') {
+    return serveHtmlFile(res, CV_PATH);
   }
 
   const relPath = decoded.replace(/^\/+/, '');
